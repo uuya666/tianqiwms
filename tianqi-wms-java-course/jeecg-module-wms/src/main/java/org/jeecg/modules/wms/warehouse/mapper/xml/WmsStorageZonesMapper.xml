@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.wms.warehouse.mapper.WmsStorageZonesMapper">
+    <select id="queryList" resultType="org.jeecg.modules.wms.warehouse.entity.WmsStorageZones" parameterType="org.jeecg.modules.wms.warehouse.entity.WmsStorageZones">
+        SELECT a.*,
+               b.warehouse_name AS warehouseName
+          FROM wms_storage_zones a
+          LEFT JOIN wms_warehouses b ON a.warehouse_id = b.id
+        <where>
+            <if test="warehouseName != null and warehouseName != ''">
+                AND b.warehouse_name LIKE CONCAT('%', #{warehouseName}, '%')
+            </if>
+            <if test="zoneCode != null and zoneCode != ''">
+                AND a.zone_code LIKE CONCAT('%', #{zoneCode}, '%')
+            </if>
+            <if test="zoneName != null and zoneName != ''">
+                AND a.zone_name LIKE CONCAT('%', #{zoneName}, '%')
+            </if>
+            <if test="zoneType != null and zoneType != ''">
+                AND a.zone_type = #{zoneType}
+            </if>
+            <if test="status != null and status != ''">
+                AND a.status = #{status}
+            </if>
+            <if test="warehouseId != null and warehouseId != ''">
+                AND a.warehouse_id = #{warehouseId}
+            </if>
+        </where>
+        ORDER BY a.create_time DESC
+    </select>
+</mapper>

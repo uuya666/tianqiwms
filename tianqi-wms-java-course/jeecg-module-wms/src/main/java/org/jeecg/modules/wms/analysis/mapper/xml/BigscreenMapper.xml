@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.wms.analysis.mapper.BigscreenMapper">
+
+    <!--统计wms_task-->
+    <select id="countTaskList" parameterType="org.jeecg.modules.wms.wmstask.entity.WmsTasks" resultType="org.jeecg.modules.wms.wmstask.entity.WmsTasks">
+        select  count(1)task_count,task_type from wms_tasks t
+        where 1=1
+        <if test="createTimeString != null and createTimeString !=''">
+            and DATE(t.create_time) = #{createTimeString}
+        </if>
+        <if test="taskStatus != null and taskStatus !=''">
+            and t.task_status = #{taskStatus}
+        </if>
+        <!--根据目的仓库查询-->
+        <if test="targetWarehouseId != null and targetWarehouseId != ''">
+            and t.target_warehouse_id = #{targetWarehouseId}
+        </if>
+        <!--根据源仓库查询-->
+        <if test="sourceWarehouseId != null and sourceWarehouseId != ''">
+            and t.source_warehouse_id = #{sourceWarehouseId}
+        </if>
+
+        group by  t.task_type
+    </select>
+
+    <!--统计指定仓库下指定状态的包裹数量-->
+    <select id="countShipmentByStatus" resultType="int">
+        select count(1)
+        from wms_shipment s
+        inner join wms_out_orders o on s.order_id = o.id
+        where 1 = 1
+        <if test="warehouseId != null and warehouseId != ''">
+            and o.warehouse_id = #{warehouseId}
+        </if>
+        <if test="statusList != null and statusList.size() > 0">
+            and s.status in
+            <foreach collection="statusList" item="status" open="(" separator="," close=")">
+                #{status}
+            </foreach>
+        </if>
+    </select>
+
+    <!--按月份统计入库单数量-->
+    <select id="countInOrderByMonth" resultType="org.jeecg.modules.wms.analysis.vo.TrendData">
+        select concat(month(create_time), '月') as name, count(1) as value
+        from wms_stock_in_orders
+        where year(create_time) = #{year}
+        <if test="warehouseId != null and warehouseId != ''">
+            and warehouse_id = #{warehouseId}
+        </if>
+        group by concat(month(create_time), '月')
+    </select>
+
+    <!--按月份统计出库单数量-->
+    <select id="countOutOrderByMonth" resultType="org.jeecg.modules.wms.analysis.vo.TrendData">
+        select concat(month(create_time), '月') as name, count(1) as value
+        from wms_out_orders
+        where year(create_time) = #{year}
+        <if test="warehouseId != null and warehouseId != ''">
+            and warehouse_id = #{warehouseId}
+        </if>
+        group by concat(month(create_time), '月')
+    </select>
+
+    <!--货主出库排行榜：按出库单明细的打包总数量分组统计-->
+    <select id="selectOwnerOutRank" resultType="org.jeecg.modules.wms.analysis.vo.RankData">
+        select co.owner_name as name, sum(ifnull(oi.packed_quantity, 0)) as total
+        from wms_out_orders_items oi
+        inner join wms_out_orders o on oi.order_id = o.id
+        inner join wms_products p on oi.sku_id = p.id
+        inner join wms_cargo_owners co on p.owner_id = co.id
+        where 1 = 1
+        <if test="warehouseId != null and warehouseId != ''">
+            and o.warehouse_id = #{warehouseId}
+        </if>
+        group by p.owner_id, co.owner_name
+        order by total desc
+        limit #{limit}
+    </select>
+
+    <!--库存预警：查询已过期及临期的库存，按到期日升序-->
+    <select id="selectInventoryWarning" resultType="org.jeecg.modules.wms.analysis.vo.InventoryWarning">
+        select a.id                               as id,
+               p.product_name                     as productName,
+               p.product_code                     as productCode,
+               co.owner_name                      as ownerName,
+               a.location_code                    as locationCode,
+               a.batch_number                     as batchNumber,
+               a.stock_quantity                   as stockQuantity,
+               a.expiry_date                      as expiryDate,
+               datediff(a.expiry_date, curdate()) as daysToExpiry
+        from wms_inventory a
+        inner join wms_products p on a.product_id = p.id
+        left join wms_cargo_owners co on a.owner_id = co.id
+        where a.expiry_date is not null
+          and a.stock_quantity &gt; 0
+          and datediff(a.expiry_date, curdate()) &lt;= #{warningDays}
+        <if test="warehouseId != null and warehouseId != ''">
+            and a.warehouse_id = #{warehouseId}
+        </if>
+        order by daysToExpiry asc
+        limit #{limit}
+    </select>
+</mapper>

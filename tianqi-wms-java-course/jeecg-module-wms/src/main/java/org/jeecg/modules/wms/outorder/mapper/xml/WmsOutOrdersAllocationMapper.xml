@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.wms.outorder.mapper.WmsOutOrdersAllocationMapper">
+
+	<delete id="deleteByMainId" parameterType="java.lang.String">
+		DELETE
+		FROM  wms_out_orders_allocation
+		WHERE
+			 order_id = #{mainId} 	</delete>
+
+	<select id="selectByMainId" parameterType="java.lang.String" resultType="org.jeecg.modules.wms.outorder.entity.WmsOutOrdersAllocation">
+		SELECT t.*,p.product_name
+		FROM  wms_out_orders_allocation t left join wms_products p on t.sku_id=p.id
+		WHERE
+			t.order_id = #{mainId} 	</select>
+	<select id="selectAllocationsByOrderIds" resultType="org.jeecg.modules.wms.outorder.entity.WmsOutOrdersAllocation">
+		SELECT t.*,p.product_name
+		FROM  wms_out_orders_allocation t left join wms_products p on t.sku_id=p.id
+		WHERE
+			t.order_id IN
+		<foreach item="item" index="index" collection="orderIds"
+				 open="(" separator="," close=")">
+			#{item}
+		</foreach>
+	</select>
+
+	<select id="selectAllocatedQuantityByWaveId"
+			resultType="org.jeecg.modules.wms.outorder.entity.WmsOutOrdersAllocation"
+			parameterType="java.lang.String">
+		SELECT a.sku_id,
+			   a.location_code,
+			   a.batch_number,
+			   SUM(a.allocated_quantity) AS allocated_quantity,
+			   p.owner_id,
+			   p.product_barcode
+		FROM wms_out_orders_allocation a
+		INNER JOIN wms_out_orders o ON o.id = a.order_id
+		LEFT JOIN wms_products p ON p.id = a.sku_id
+		WHERE o.wave_id = #{waveId}
+		GROUP BY a.sku_id, a.location_code, a.batch_number, p.owner_id, p.product_barcode
+	</select>
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.wms.warehouse.mapper.WmsStorageLocationsMapper">
+    <select id="queryList" resultType="org.jeecg.modules.wms.warehouse.entity.WmsStorageLocations" parameterType="org.jeecg.modules.wms.warehouse.entity.WmsStorageLocations">
+        SELECT a.*,
+               b.warehouse_name AS warehouseName,
+               c.zone_name      AS zoneName
+          FROM wms_storage_locations a
+          LEFT JOIN wms_warehouses b ON a.warehouse_id = b.id
+          LEFT JOIN wms_storage_zones c ON a.zone_id = c.id
+        <where>
+            <if test="locationCode != null and locationCode != ''">
+                AND a.location_code LIKE CONCAT('%', #{locationCode}, '%')
+            </if>
+            <if test="locationCategory != null and locationCategory != ''">
+                AND a.location_category = #{locationCategory}
+            </if>
+            <if test="locationType != null and locationType != ''">
+                AND a.location_type = #{locationType}
+            </if>
+            <if test="status != null and status != ''">
+                AND a.status = #{status}
+            </if>
+            <if test="warehouseId != null and warehouseId != ''">
+                AND a.warehouse_id = #{warehouseId}
+            </if>
+            <if test="zoneId != null and zoneId != ''">
+                AND a.zone_id = #{zoneId}
+            </if>
+            <if test="warehouseName != null and warehouseName != ''">
+                AND b.warehouse_name LIKE CONCAT('%', #{warehouseName}, '%')
+            </if>
+            <if test="zoneName != null and zoneName != ''">
+                AND c.zone_name LIKE CONCAT('%', #{zoneName}, '%')
+            </if>
+        </where>
+        ORDER BY a.create_time DESC
+    </select>
+</mapper>

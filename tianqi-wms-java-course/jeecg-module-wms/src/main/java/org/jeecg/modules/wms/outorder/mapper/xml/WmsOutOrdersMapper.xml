@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.wms.outorder.mapper.WmsOutOrdersMapper">
+    <select id="queryList" resultType="org.jeecg.modules.wms.outorder.entity.WmsOutOrders" parameterType="org.jeecg.modules.wms.outorder.entity.WmsOutOrders">
+        SELECT a.*,
+               w.warehouse_name AS warehouseName,
+               o.owner_name     AS ownerName,
+               wm.wave_no       AS waveNo
+          FROM wms_out_orders a
+          LEFT JOIN wms_warehouses w ON a.warehouse_id = w.id
+          LEFT JOIN wms_cargo_owners o ON a.owner_id = o.id
+          LEFT JOIN wms_wave_master wm ON a.wave_id = wm.id
+        <where>
+            <if test="orderNo != null and orderNo != ''">
+                AND a.order_no LIKE CONCAT('%', #{orderNo}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                AND a.status = #{status}
+            </if>
+            <if test="orderType != null and orderType != ''">
+                AND a.order_type = #{orderType}
+            </if>
+            <if test="orderSource != null and orderSource != ''">
+                AND a.order_source = #{orderSource}
+            </if>
+            <if test="warehouseId != null and warehouseId != ''">
+                AND a.warehouse_id = #{warehouseId}
+            </if>
+            <if test="ownerId != null and ownerId != ''">
+                AND a.owner_id = #{ownerId}
+            </if>
+            <if test="waveNo != null and waveNo != ''">
+                AND wm.wave_no LIKE CONCAT('%', #{waveNo}, '%')
+            </if>
+        </where>
+        ORDER BY a.create_time DESC
+    </select>
+</mapper>

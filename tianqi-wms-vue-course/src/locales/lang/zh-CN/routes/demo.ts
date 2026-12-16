@@ -1,0 +1,71 @@
+export default {
+  charts: {
+    baiduMap: '百度地图',
+    aMap: '高德地图',
+    googleMap: '谷歌地图',
+    charts: '图表',
+    map: '地图',
+    line: '折线图',
+    pie: '饼图',
+  },
+  feat: {
+    feat: '功能',
+    tab: 'Tab带参',
+    tab1: 'Tab带参1',
+    tab2: 'Tab带参2',
+    menu: 'Menu带参',
+    menu1: 'Menu带参1',
+    menu2: 'Menu带参2',
+    breadcrumb: '面包屑导航',
+    breadcrumbFlat: '平级模式',
+    breadcrumbFlatDetail: '平级详情',
+    breadcrumbChildren: '层级模式',
+    breadcrumbChildrenDetail: '层级详情',
+  },
+  iframe: {
+    frame: '外部页面',
+    antv: 'antVue文档(内嵌)',
+    doc: '项目文档(内嵌)',
+    docExternal: '项目文档(外链)',
+  },
+  level: { level: '多级菜单' },
+  page: {
+    page: '页面',
+
+    form: '表单页',
+    formBasic: '基础表单',
+    formStep: '分步表单',
+    formHigh: '高级表单',
+
+    desc: '详情页',
+    descBasic: '基础详情页',
+    descHigh: '高级详情页',
+
+    result: '结果页',
+    resultSuccess: '成功页',
+    resultFail: '失败页',
+
+    account: '个人页',
+    accountCenter: '个人中心',
+    accountSetting: '个人设置',
+
+    exception: '异常页',
+    netWorkError: '网络错误',
+    notData: '无数据',
+
+    list: '列表页',
+    listCard: '卡片列表',
+    listBasic: '标准列表',
+    listSearch: '搜索列表',
+  },
+  system: {
+    moduleName: '系统管理',
+    account: '账号管理',
+    account_detail: '账号详情',
+    password: '修改密码',
+    dept: '部门管理',
+    menu: '菜单管理',
+    test: '测试功能',
+    role: '角色管理',
+  },
+};

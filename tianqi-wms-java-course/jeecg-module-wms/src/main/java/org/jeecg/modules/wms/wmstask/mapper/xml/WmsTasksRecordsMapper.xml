@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.wms.wmstask.mapper.WmsTasksRecordsMapper">
+    <select id="queryList" resultType="org.jeecg.modules.wms.wmstask.entity.WmsTasksRecords" parameterType="org.jeecg.modules.wms.wmstask.entity.WmsTasksRecords">
+        SELECT a.*,
+        p.product_name  AS productName,
+        co.owner_name   AS ownerName,
+        so.order_number AS stockInOrderNumber,
+        w.warehouse_name AS warehouseName
+        FROM wms_tasks_records a
+        LEFT JOIN wms_products p ON a.product_id = p.id
+        LEFT JOIN wms_stock_in_orders so ON a.stock_in_order_id = so.id
+        LEFT JOIN wms_cargo_owners co ON so.owner_id = co.id
+        LEFT JOIN wms_warehouses w ON a.target_warehouse_id = w.id
+        <where>
+            <if test="taskNumber != null and taskNumber != ''">
+                AND a.task_number LIKE CONCAT('%', #{taskNumber}, '%')
+            </if>
+            <if test="taskType != null and taskType != ''">
+                AND a.task_type = #{taskType}
+            </if>
+            <if test="stockInOrderNumber != null and stockInOrderNumber != ''">
+                AND so.order_number LIKE CONCAT('%', #{stockInOrderNumber}, '%')
+            </if>
+        </where>
+        ORDER BY a.create_time DESC
+    </select>
+</mapper>
