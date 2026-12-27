@@ -108,7 +108,7 @@
     min-height: 100%;
     overflow: hidden;
     @media (max-width: @screen-xl) {
-      background-color: #042f2e;
+      background-color: #293146;
 
       .@{prefix-cls}-form {
         background-color: #fff;

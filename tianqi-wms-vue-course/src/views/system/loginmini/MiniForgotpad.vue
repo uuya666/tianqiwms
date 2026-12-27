@@ -3,10 +3,8 @@
     <div class="aui-container">
       <div class="aui-form">
         <div class="aui-image">
-          <img :src="logoImg" class="aui-panel-logo" alt="天启WMS" />
           <div class="aui-image-text">
-            <h1 class="aui-brand-title">{{ globSetting.title }}</h1>
-            <p class="aui-brand-desc">{{ t('sys.login.signInDesc') }}</p>
+            <img :src="adTextImg" alt="" />
           </div>
         </div>
         <div class="aui-formBox">
@@ -96,12 +94,12 @@
 </template>
 <script lang="ts" name="mini-forgotpad" setup>
   import { reactive, ref, toRaw, unref } from 'vue';
-  import logoImg from '/@/assets/images/logo.png';
-  import { useGlobSetting } from '/@/hooks/setting';
   import { useI18n } from '/@/hooks/web/useI18n';
   import { SmsEnum, useFormRules, useFormValid, useLoginState } from '/@/views/sys/login/useLogin';
   import { useMessage } from '/@/hooks/web/useMessage';
   import { getCaptcha, passwordChange, phoneVerify } from '/@/api/sys/user';
+  import logoImg from '/@/assets/loginmini/icon/jeecg_logo.png'
+  import adTextImg from '/@/assets/loginmini/icon/jeecg_ad_text.png'
   import successImg from '/@/assets/loginmini/icon/icon-success.png'
   import CaptchaModal from '@/components/jeecg/captcha/CaptchaModal.vue';
   import { useModal } from "@/components/Modal";
@@ -111,7 +109,6 @@
   //下一步控制
   const activeKey = ref<number>(1);
   const { t } = useI18n();
-  const globSetting = useGlobSetting();
   const { handleBackLogin } = useLoginState();
   const { notification, createMessage, createErrorModal } = useMessage();
   //是否显示获取验证码

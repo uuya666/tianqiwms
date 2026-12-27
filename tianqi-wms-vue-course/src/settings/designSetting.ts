@@ -6,7 +6,6 @@ export const darkMode = ThemeEnum.LIGHT;
 
 // app theme preset color
 export const APP_PRESET_COLOR_LIST: string[] = [
-  '#0D9488',
   '#0960bd',
   '#1890ff',
   '#009688',
@@ -51,8 +50,6 @@ export const SIDE_BAR_BG_COLOR_LIST: string[] = [
   // '#344058',
   '#e74c3c',
   '#383f45',
-  // 天启WMS 深青绿
-  '#06373A',
 ];
 
 // sider logo line preset color [logo����ɫ]
@@ -71,6 +68,4 @@ export const SIDER_LOGO_BG_COLOR_LIST: string[] = [
   // 'linear-gradient(180deg, #344058, #374560)',
   'linear-gradient(180deg, #e83723, #e52611)',
   'linear-gradient(180deg, #383f45, #3b434b)',
-  // 天启WMS 深青绿（与 SIDE_BAR_BG_COLOR_LIST 末项对应）
-  'linear-gradient(180deg, #042F2E, #0B4A4A)',
 ];

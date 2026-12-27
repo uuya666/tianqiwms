@@ -3,10 +3,8 @@
     <div class="aui-container">
       <div class="aui-form">
         <div class="aui-image">
-          <img :src="logoImg" class="aui-panel-logo" alt="天启WMS" />
           <div class="aui-image-text">
-            <h1 class="aui-brand-title">{{ globSetting.title }}</h1>
-            <p class="aui-brand-desc">{{ t('sys.login.signInDesc') }}</p>
+            <img :src="jeecgAdTextImg" alt="" />
           </div>
         </div>
         <div class="aui-formBox">
@@ -62,7 +60,7 @@
                       <div class="aui-flex-box">
                         <div class="aui-choice">
                           <a-checkbox  v-model:checked="formData.policy" />
-                          <span style="color: #0d9488;margin-left: 4px">{{ t('sys.login.policy') }}</span>
+                          <span style="color: #1b90ff;margin-left: 4px">{{ t('sys.login.policy') }}</span>
                         </div>
                       </div>
                     </div>
@@ -89,11 +87,11 @@
 
 <script lang="ts" setup name="mini-register">
   import { ref, reactive, unref, toRaw } from 'vue';
-  import logoImg from '/@/assets/images/logo.png';
-  import { useGlobSetting } from '/@/hooks/setting';
   import { getCaptcha, register } from '/@/api/sys/user';
   import { SmsEnum } from '/@/views/sys/login/useLogin';
   import { useMessage } from '/@/hooks/web/useMessage';
+  import logoImg from '/@/assets/loginmini/icon/jeecg_logo.png';
+  import jeecgAdTextImg from '/@/assets/loginmini/icon/jeecg_ad_text.png';
   import eyeKImg from '/@/assets/loginmini/icon/icon-eye-k.png';
   import eyeGImg from '/@/assets/loginmini/icon/icon-eye-g.png';
   import { useI18n } from "/@/hooks/web/useI18n";
@@ -102,7 +100,6 @@
   import { ExceptionEnum } from "@/enums/exceptionEnum";
 
   const { t } = useI18n();
-  const globSetting = useGlobSetting();
   const { notification, createErrorModal, createMessage } = useMessage();
   const emit = defineEmits(['go-back', 'success', 'register']);
   const formRef = ref();

@@ -2,18 +2,23 @@
   <div :class="prefixCls" class="login-background-img">
     <AppLocalePicker class="absolute top-4 right-4 enter-x xl:text-gray-600" :showText="false"/>
     <AppDarkModeToggle class="absolute top-3 right-7 enter-x" />
-    <div v-if="getIsMobile" class="aui-phone-logo">
-      <img :src="logoImg" alt="天启WMS" />
+    <div class="aui-logo" v-if="!getIsMobile">
+      <div>
+        <h3>
+          <img :src="logoImg" alt="jeecg" />
+        </h3>
+      </div>
+    </div>
+    <div v-else class="aui-phone-logo">
+      <img :src="logoImg" alt="jeecg" />
     </div>
     <div v-show="type === 'login'">
       <div class="aui-content">
         <div class="aui-container">
           <div class="aui-form">
             <div class="aui-image">
-              <img :src="logoImg" class="aui-panel-logo" alt="天启WMS" />
               <div class="aui-image-text">
-                <h1 class="aui-brand-title">{{ globSetting.title }}</h1>
-                <p class="aui-brand-desc">{{ t('sys.login.signInDesc') }}</p>
+                <img :src="adTextImg" />
               </div>
             </div>
             <div class="aui-formBox">
@@ -157,12 +162,12 @@
   import MiniForgotpad from './MiniForgotpad.vue';
   import MiniRegister from './MiniRegister.vue';
   import MiniCodelogin from './MiniCodelogin.vue';
-  import logoImg from '/@/assets/images/logo.png';
+  import logoImg from '/@/assets/loginmini/icon/jeecg_logo.png';
+  import adTextImg from '/@/assets/loginmini/icon/jeecg_ad_text.png';
   import { AppLocalePicker, AppDarkModeToggle } from '/@/components/Application';
   import { useLocaleStore } from '/@/store/modules/locale';
   import { useDesign } from "/@/hooks/web/useDesign";
   import { useAppInject } from "/@/hooks/web/useAppInject";
-  import { useGlobSetting } from '/@/hooks/setting';
   import { GithubFilled, WechatFilled, DingtalkCircleFilled, createFromIconfontCN } from '@ant-design/icons-vue';
   import CaptchaModal from '@/components/jeecg/captcha/CaptchaModal.vue';
   import { useModal } from "@/components/Modal";
@@ -172,7 +177,6 @@
     scriptUrl: '//at.alicdn.com/t/font_2316098_umqusozousr.js',
   });
   const { prefixCls } = useDesign('mini-login');
-  const globSetting = useGlobSetting();
   const { notification, createMessage } = useMessage();
   const userStore = useUserStore();
   const { t } = useI18n();
@@ -440,16 +444,16 @@
     position: relative;
     z-index: 3;
     background: #ffffff;
-    color: #0d9488;
+    color: #1573e9;
     border-radius: 100px;
     padding: 5px 16px;
     margin: 7px;
-    border: 1px solid #0d9488;
+    border: 1px solid #1573e9;
     top: 12px;
   }
 
   .aui-get-code:hover {
-    color: #0f766e;
+    color: #1573e9;
   }
 
   .code-shape {

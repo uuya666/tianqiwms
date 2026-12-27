@@ -33,45 +33,15 @@
   padding: 180px 80px;
   flex-basis: 60%;
   -webkit-flex-basis: 60%;
-  background-color: #0d9488;
+  background-color: #0198cd;
   background-image: url(../icon/jeecg_ad.png);
   background-size: cover;
-  /* 作为面板内 logo 的定位父级 */
-  position: relative;
 }
 
 .aui-image-text {
   top: 50%;
   left: 50%;
   width: 100%;
-}
-
-/* 左侧品牌展示区：logo 固定在面板左上角，与正文左边缘对齐 */
-.aui-panel-logo {
-  position: absolute;
-  top: 56px;
-  left: 80px;
-  width: 64px;
-  height: 64px;
-  display: block;
-  z-index: 2;
-}
-
-.aui-brand-title {
-  color: #ffffff;
-  font-size: 40px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin: 0 0 18px;
-  line-height: 1.2;
-}
-
-.aui-brand-desc {
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 15px;
-  line-height: 1.8;
-  margin: 0;
-  max-width: 420px;
 }
 
 .aui-formBox {
@@ -81,6 +51,15 @@
   padding: 30px 20px;
   background: #fff;
   box-shadow: 2px 9px 49px -17px rgba(0, 0, 0, 0.1);
+}
+
+.aui-logo {
+  width: 180px;
+  height: 80px;
+  position: absolute;
+  top: 2%;
+  left: 8%;
+  z-index: 4;
 }
 
 .aui-account-line {
@@ -158,17 +137,17 @@
 }
 
 .aui-forgot .aui-input-line:focus {
-  border-color: #0d9488;
+  border-color: #1b90ff;
 }
 
 .aui-forgot .aui-input-line:hover {
-  border-color: #0d9488;
+  border-color: #1b90ff;
 }
 
 .aui-forgot .aui-input-line .aui-code-line {
   border-left: 1px solid #dbdbdb;
   height: 40px;
-  color: #0d9488;
+  color: #1b90ff;
 }
 
 .aui-step-box {
@@ -220,11 +199,11 @@
 }
 
 .activeStep .aui-step-tags em {
-  background: #0d9488;
+  background: #1b90ff;
 }
 
 .activeStep .aui-step-tags p {
-  color: #0d9488;
+  color: #1b90ff;
 }
 
 .aui-success {
@@ -283,7 +262,7 @@
   margin-left: -15px;
   width: 30px;
   height: 4px;
-  background: #0d9488;
+  background: #1b90ff;
   border-radius: 100px;
 }
 
@@ -302,7 +281,7 @@
 }
 
 .phone .aui-inputClear .aui-code a {
-  color: #0d9488;
+  color: #1b90ff;
   font-size: 14px;
 }
 
@@ -390,11 +369,11 @@
 }
 
 .aui-inputClear:focus {
-  border-bottom: 1px solid #0d9488;
+  border-bottom: 1px solid #1b90ff;
 }
 
 .aui-inputClear:hover {
-  border-bottom: 1px solid #0d9488;
+  border-bottom: 1px solid #1b90ff;
 }
 
 .aui-choice {
@@ -417,7 +396,7 @@
 }
 
 .aui-forget a {
-  color: #0d9488;
+  color: #1b90ff;
   font-size: 12px;
 }
 
@@ -435,7 +414,7 @@
   font-size: 14px;
   border-radius: 8px;
   border-color: #67b5ff;
-  background: #0d9488;
+  background: #1b90ff;
   width: 100%;
   cursor: pointer;
   border: none;
@@ -460,8 +439,8 @@
 }
 
 .aui-formButton .aui-linek-code:hover {
-  color: #0d9488;
-  border: 1px solid #0d9488;
+  color: #1b90ff;
+  border: 1px solid #1b90ff;
 }
 
 .aui-third-text {
@@ -518,7 +497,7 @@
 }
 
 .aui-third-login a:hover {
-  color: #0d9488;
+  color: #1b90ff;
   cursor: pointer;
 }
 
@@ -617,5 +596,17 @@
   .aui-step-box::after {
     width: 70%;
     margin-left: -35%;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .aui-logo {
+    top: 3%;
+  }
+}
+
+@media screen and (max-width: 300px) {
+  .aui-logo {
+    top: 3%;
   }
 }

@@ -70,7 +70,7 @@ const setting: ProjectConfig = {
   // 头部配置
   headerSetting: {
     // 背景色
-    bgColor: HEADER_PRESET_BG_COLOR_LIST[0],
+    bgColor: HEADER_PRESET_BG_COLOR_LIST[4],
     // 固定头部
     fixed: true,
     // 是否显示顶部
@@ -92,7 +92,7 @@ const setting: ProjectConfig = {
   // 菜单配置
   menuSetting: {
     // 背景色
-    bgColor: SIDE_BAR_BG_COLOR_LIST[11],
+    bgColor: SIDE_BAR_BG_COLOR_LIST[0],
     // 是否固定住左侧菜单
     fixed: true,
     // 菜单折叠
